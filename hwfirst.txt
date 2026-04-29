@@ -1,0 +1,25 @@
+#include <iostream>
+using namespace std;
+struct Point
+{
+	int x;
+	int y;
+};
+Point divide(int x, int y)
+{
+	Point p;
+	p.x = x;
+	p.y = y;
+	return p;
+}
+Point printer(Point p)
+{
+	cout << p.x << / << p.y;
+	return p;
+}
+int main() {
+	int x, y;
+	cin >> x >> y;
+	Point saver = divide(x, y);
+	printer(saver);
+}

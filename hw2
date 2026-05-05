@@ -1,0 +1,148 @@
+#pragma once
+Student createStudent()
+{
+	cin.ignore();
+	Student std{};
+	static uint id = 100;
+	std.id = id++;
+	const int N = 20;
+	char n[N];
+	cout << "Enter name: ";
+	cin.getline(n, N);
+	std.name = new char[strlen(n) + 1];
+	strcpy_s(std.name, strlen(n) + 1, n);
+	cout << "Enter average: ";
+	cin >> std.average;
+	cout << "BirthdayDate (year month day):";
+	cin >> std.birthdayDate.year;
+	cin >> std.birthdayDate.month;
+	cin >> std.birthdayDate.day;
+	return std;
+}
+//відображення студента
+
+void showStudent(const Student& std)
+{
+	cout << std.id << '\t'
+		<< std.name << '\t'
+		<< std.average << '\t'
+		<< std.birthdayDate.day << '.' << std.birthdayDate.month << '.'
+		<< std.birthdayDate.year << endl;
+}
+void clearNames(Student* students, uint size)
+{
+	for (int i = 0; i < size; i++)
+	{
+		delete[] students[i].name;
+	}
+}
+void clear(Student* students, uint size)
+{
+	clearNames(students, size);
+	delete[] students;
+}
+Student* deletestudent(Student* students, unsigned int& size, int id)
+{
+	bool checker=0;
+	for (int i = 0; i < size; i++)
+	{
+		if (students[i].id == id)
+		{
+			checker = 1;
+		}
+	}
+	if (checker == 0)
+	{
+		cout << "id is incorrect" << endl;
+		return students;
+	}
+	Student* students2 = new Student[size-1];
+	int j = 0;
+	for (int i = 0; i < size;i++)
+	{
+
+			if (id != students[i].id)
+			{
+				students2[j].name = new char[strlen(students[i].name) + 1];
+				strcpy_s(students2[j].name, strlen(students[i].name) + 1, students[i].name);
+				students2[j].id = students[i].id;
+				students2[j].average = students[i].average;
+				students2[j].birthdayDate.year = students[i].birthdayDate.year;
+				students2[j].birthdayDate.month = students[i].birthdayDate.month;
+				students2[j].birthdayDate.day = students[i].birthdayDate.day;
+					j++;
+			}
+	}
+		clear(students, size);
+		size--;
+		return students2;
+}
+Student* addstudent(Student* students, unsigned int& size)
+{
+	size++;
+	Student* students2 = new Student[size];
+	for (int i = 0; i < size; i++)
+	{
+		if (i == size - 1)
+		{
+			students2[i] = createStudent();
+		}
+		else {
+			students2[i].name = new char[strlen(students[i].name) + 1];
+			strcpy_s(students2[i].name, strlen(students[i].name) + 1, students[i].name);
+			students2[i].id = students[i].id;
+			students2[i].average = students[i].average;
+			students2[i].birthdayDate.year = students[i].birthdayDate.year;
+			students2[i].birthdayDate.month = students[i].birthdayDate.month;
+			students2[i].birthdayDate.day = students[i].birthdayDate.day;
+		}
+	}
+	clear(students, size-1);
+	return students2;
+}
+#pragma once
+typedef unsigned int uint;
+typedef unsigned short ushort;
+
+struct Date
+{
+	ushort day;
+	ushort month;
+	ushort year;
+};
+struct Student
+{
+	char* name;
+	Date birthdayDate;
+	uint id;
+	float average;
+};
+
+#include <iostream>
+using namespace std;
+#include "Filename.h"
+#include "Filename1.h"
+
+int main()
+{
+	uint size;
+	cout << "Enter size: ";
+	cin >> size;
+	uint& sizee = size;
+	Student* students = new Student[sizee];
+	int id;
+	for (uint i = 0; i < sizee; i++)
+	{
+		students[i] = createStudent();
+	}
+	students=addstudent(students, sizee);
+	cout << "enter id: " << endl;
+	cin >> id;
+	students=deletestudent(students,sizee,id);
+	for (uint i = 0; i < sizee; i++)
+	{
+		showStudent(students[i]);
+	}
+	clear(students, sizee);
+	return 0;
+}
